@@ -3,86 +3,52 @@ import time
 import threading
 
 # ------------ الإعدادات والمتغيرات ------------
-# القناة الأولى -> يوتيوب
-KICK_1 = 'Firas'
-YOUTUBE_KEY = '7swd-bmce-ym7w-5e2n-499u'
+
+# القناة الأولى (يوتيوب)
+KICK_1 = "Firas"
+YOUTUBE_KEY = "7swd-bmce-ym7w-5e2m-499u"
 URL_YT = f"rtmp://a.rtmp.youtube.com/live2/{YOUTUBE_KEY}"
 
-# القناة الثانية -> ريستريم
-KICK_2 = 'iMonkey_D'
-RESTREAM_KEY = 're_11725544_eventa752cf60ea2c4cecbd8820b64335d0aa'
-URL_RESTREAM = f"rtmp://live.restream.io/live/{RESTREAM_KEY}"
+# القناة الثانية (ريستريم 1)
+KICK_2 = "iMonkey_D"
+RESTREAM_KEY = "re_11725544_eventa752cf60ea2c4cecbd8820b54335d0aa"
+URL_REST_1 = f"rtmp://live.restream.io/live/{RESTREAM_KEY}"
 
-# القناة الثالثة -> ريستريم 2
-KICK_3 = 'SXB'
-RESTREAM_KEY_3 = 're_11725544_eventf8523825b0ec48f8b9a43d948b5b5f97'
-URL_RESTREAM_3 = f"rtmp://live.restream.io/live/{RESTREAM_KEY_3}"
+# القناة الثالثة (ريستريم 2)
+KICK_3 = "SXB"
+RESTREAM_KEY_3 = "re_11725544_event8ead9cebe8f7413e91214329ef07c0ae"
+URL_REST_2 = f"rtmp://live.restream.io/live/{RESTREAM_KEY_3}"
 
-
-# ------------ دالة بث القناة الأولى (YouTube) ------------
-def start_youtube_stream():
-    print(f"[*] Thread 1 started: [{KICK_1}] -> YouTube")
+# ------------ دالة التمرير للبث ------------
+def stream_worker(kick_channel, target_url, thread_name):
+    print(f"[*] {thread_name} Started monitoring: {kick_channel}")
     while True:
-        stream = os.popen(f'yt-dlp -g "https://kick.com/{KICK_1}"').read().strip()
-        if 'http' in stream:
-            print(f"[+] [{KICK_1}] LIVE detected! Transmitting to YouTube...")
-            cmd = (
-                f'ffmpeg -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 '
-                f'-rw_timeout 15000000 -re -i "{stream}" '
-                f'-c:v copy -c:a aac -b:a 128k -ar 44100 -f flv "{URL_YT}"'
-            )
-            os.system(cmd)
-            print(f"[-] [{KICK_1}] Stream ended. Re-checking in 3s...")
-        else:
-            time.sleep(10)
+        try:
+            # استخراج رابط البث
+            stream = os.popen(f'yt-dlp -g "https://kick.com/{kick_channel}"').read().strip()
+            
+            if "http" in stream:
+                print(f"[+] [{kick_channel}] LIVE! Transmitting...")
+                # أمر ffmpeg محسن بإعادات اتصال تلقائية لثبات البث
+                cmd = (
+                    f'ffmpeg -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 '
+                    f'-i "{stream}" -c:v copy -c:a aac -b:a 128k -ar 44100 '
+                    f'-f flv "{target_url}"'
+                )
+                os.system(cmd)
+                print(f"[-] [{kick_channel}] Stream stopped. Re-checking in 10s...")
+            else:
+                # إذا كانت القناة أوفلاين
+                time.sleep(15)
+        except Exception as e:
+            print(f"[!] Error in {kick_channel}: {e}")
+            time.sleep(15)
 
+# ------------ تشغيل البثوث بالخلفية ------------
+t1 = threading.Thread(target=stream_worker, args=(KICK_1, URL_YT, "Thread-1 [YT]"))
+t2 = threading.Thread(target=stream_worker, args=(KICK_2, URL_REST_1, "Thread-2 [Restream 1]"))
+t3 = threading.Thread(target=stream_worker, args=(KICK_3, URL_REST_2, "Thread-3 [Restream 2]"))
 
-# ------------ دالة بث القناة الثانية (Restream 1) ------------
-def start_restream_stream():
-    print(f"[*] Thread 2 started: [{KICK_2}] -> Restream")
-    while True:
-        stream = os.popen(f'yt-dlp -g "https://kick.com/{KICK_2}"').read().strip()
-        if 'http' in stream:
-            print(f"[+] [{KICK_2}] LIVE detected! Transmitting to Restream...")
-            cmd = (
-                f'ffmpeg -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 '
-                f'-rw_timeout 15000000 -re -i "{stream}" '
-                f'-c:v copy -c:a aac -b:a 128k -ar 44100 -f flv "{URL_RESTREAM}"'
-            )
-            os.system(cmd)
-            print(f"[-] [{KICK_2}] Stream ended. Re-checking in 3s...")
-        else:
-            time.sleep(10)
-
-
-# ------------ دالة بث القناة الثالثة (Restream 2) ------------
-def start_restream_stream_3():
-    print(f"[*] Thread 3 started: [{KICK_3}] -> Restream 2")
-    while True:
-        stream = os.popen(f'yt-dlp -g "https://kick.com/{KICK_3}"').read().strip()
-        if 'http' in stream:
-            print(f"[+] [{KICK_3}] LIVE detected! Transmitting to Restream 2...")
-            cmd = (
-                f'ffmpeg -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 '
-                f'-rw_timeout 15000000 -re -i "{stream}" '
-                f'-c:v copy -c:a aac -b:a 128k -ar 44100 -f flv "{URL_RESTREAM_3}"'
-            )
-            os.system(cmd)
-            print(f"[-] [{KICK_3}] Stream ended. Re-checking in 3s...")
-        else:
-            time.sleep(10)
-
-
-# ------------ تشغيل البث الموازي ------------
-if __name__ == "__main__":
-    t1 = threading.Thread(target=start_youtube_stream)
-    t2 = threading.Thread(target=start_restream_stream)
-    t3 = threading.Thread(target=start_restream_stream_3)
-
-    t1.start()
-    t2.start()
-    t3.start()
-
-    t1.join()
-    t2.join()
-    t3.join()
+t1.start()
+t2.start()
+t3.start()
