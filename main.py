@@ -5,7 +5,7 @@ import threading
 # ------------ الإعدادات والمتغيرات ------------
 
 # القناة الأولى (يوتيوب)
-KICK_1 = "Firas"
+KICK_1 = "SXB"
 YOUTUBE_KEY = "7a6w-1g06-4h7q-hjvp-3bah"
 URL_YT = f"rtmp://a.rtmp.youtube.com/live2/{YOUTUBE_KEY}"
 
