@@ -5,7 +5,7 @@ import threading
 # ------------ الإعدادات والمتغيرات ------------
 
 # قناة SXB - بث مباشر إلى يوتيوب
-KICK_SXB = "SXB"
+KICK_SXB = "saad"
 YOUTUBE_KEY_SXB = "7swd-bmce-ym7w-5e2m-499u"
 URL_YT_SXB = f"rtmp://a.rtmp.youtube.com/live2/{YOUTUBE_KEY_SXB}"
 
