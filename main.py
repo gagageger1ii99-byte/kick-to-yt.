@@ -4,12 +4,12 @@ import threading
 
 # ─── الإعدادات والقنوات ───
 # القناة الأولى -> يوتيوب
-KICK_1 = 'tmnaa'
+KICK_1 = 'firas'
 YOUTUBE_KEY = "7swd-bmce-ym7w-5e2m-499u"
 URL_YT = f"rtmp://a.rtmp.youtube.com/live2/{YOUTUBE_KEY}"
 
 # القناة الثانية -> ريستريم
-KICK_2 = 'CHANNEL_2_HERE'  # <--- ضع اسم قناة كيك الثانية هنا
+KICK_2 = 'iMonkey_D'  # <--- ضع اسم قناة كيك الثانية هنا
 RESTREAM_KEY = "re_11725544_eventa752cf60ea2c4cecbd8820b54335d0aa"
 URL_RESTREAM = f"rtmp://live.restream.io/live/{RESTREAM_KEY}"
 
