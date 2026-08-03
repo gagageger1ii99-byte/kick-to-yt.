@@ -15,7 +15,7 @@ RESTREAM_KEY = "re_11725544_eventa752cf60ea2c4cecbd8820b54335d0aa"
 URL_REST_1 = f"rtmp://live.restream.io/live/{RESTREAM_KEY}"
 
 # القناة الثالثة (ريستريم 2)
-KICK_3 = "SXB"
+KICK_3 ="00"
 RESTREAM_KEY_3 = "re_11725544_event8ead9cebe8f7413e91214329ef07c0ae"
 URL_REST_2 = f"rtmp://live.restream.io/live/{RESTREAM_KEY_3}"
 
