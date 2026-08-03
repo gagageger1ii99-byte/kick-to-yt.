@@ -6,7 +6,7 @@ import threading
 
 # القناة الأولى (يوتيوب)
 KICK_1 = "Firas"
-YOUTUBE_KEY = "7swd-bmce-ym7w-5e2m-499u"
+YOUTUBE_KEY = "7a6w-1g06-4h7q-hjvp-3bah"
 URL_YT = f"rtmp://a.rtmp.youtube.com/live2/{YOUTUBE_KEY}"
 
 # القناة الثانية (ريستريم 1)
