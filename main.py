@@ -3,7 +3,6 @@ import time
 import subprocess
 from curl_cffi import requests
 
-# إعدادات القناة وهدف البث
 CHANNEL_NAME = "wolf"
 RTMP_TARGET = "rtmp://live.restream.io/live/re_11725544_eventa752cf60ea2c4cecbd8820b54335d0aa"
 
@@ -15,7 +14,6 @@ def get_kick_stream_url(channel_name):
         "Referer": "https://kick.com/",
         "Origin": "https://kick.com/"
     }
-    
     try:
         response = requests.get(api_url, headers=headers, impersonate="chrome120", timeout=15)
         if response.status_code == 200:
@@ -28,7 +26,7 @@ def get_kick_stream_url(channel_name):
     return None
 
 def start_stream():
-    print(f"[*] Starting Stream Bot on GitHub Project for: {CHANNEL_NAME}...")
+    print(f"[*] Starting Stream Bot for: {CHANNEL_NAME}...")
     
     while True:
         live_url = get_kick_stream_url(CHANNEL_NAME)
@@ -38,14 +36,26 @@ def start_stream():
             time.sleep(30)
             continue
 
-        print(f"[+] Active stream found! Launching FFmpeg...")
+        print(f"[+] Active stream found! Launching FFmpeg with direct mapping...")
         
+        # استخدام إعدادات مباشرة ومستقرة للبث بدون تعليق
         ffmpeg_cmd = [
             'ffmpeg',
+            '-y',
             '-re',
             '-i', live_url,
-            '-c:v', 'copy',
+            '-map', '0:v:0',
+            '-map', '0:a:0?',
+            '-c:v', 'libx264',
+            '-preset', 'veryfast',
+            '-b:v', '2500k',
+            '-maxrate', '2500k',
+            '-bufsize', '5000k',
+            '-pix_fmt', 'yuv420p',
+            '-g', '60',
             '-c:a', 'aac',
+            '-b:a', '128k',
+            '-ar', '44100',
             '-f', 'flv',
             RTMP_TARGET
         ]
