@@ -3,7 +3,7 @@ import time
 import subprocess
 from curl_cffi import requests
 
-CHANNEL_NAME = "aymnalsatam"
+CHANNEL_NAME = "ALRND"
 RTMP_TARGET = "rtmp://live.restream.io/live/re_11725544_event57b4ae7f7bef4493a9528d5432741a03"
 
 def get_kick_stream_url(channel_name):
