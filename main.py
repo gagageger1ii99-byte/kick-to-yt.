@@ -5,7 +5,7 @@ import threading
 # ------------ الإعدادات والمتغيرات ------------
 
 # 1. إعدادات البث الحي (قناة سعد -> يوتيوب)
-KICK_LIVE = "saad"
+KICK_LIVE = "xEid"
 YOUTUBE_KEY_LIVE = "7swd-bmce-ym7w-5e2m-499u"
 URL_YT_LIVE = f"rtmp://a.rtmp.youtube.com/live2/{YOUTUBE_KEY_LIVE}"
 
